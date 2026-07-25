@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMP · Calculadora de retorno · Fixara Representações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Portão de login -->
+<div id="gate" class="gate">
+  <div class="gate-card">
+    <img src="assets/logo-fixara.jpeg" alt="Fixara Representações" class="gate-logo">
+    <p class="gate-eyebrow">Programa de Manutenção Produtiva</p>
+    <h1 class="gate-title">Quanto sua manutenção está deixando de ganhar?</h1>
+    <p class="gate-body">Compare o processo atual com a solução proposta e veja economia anual, payback, TIR e VPL na hora, direto na visita.</p>
+    <button id="btn-login" class="btn btn-primary">Entrar</button>
+    <p class="gate-note">Acesso restrito a representantes Fixara e clientes convidados.</p>
+  </div>
+</div>
+
+<!-- Aplicativo (só aparece logado) -->
+<div id="app" class="app hidden">
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <img src="assets/logo-fixara.jpeg" alt="Fixara" class="topbar-logo">
+      <div>
+        <p class="topbar-title">Calculadora de retorno · PMP</p>
+        <p class="topbar-sub">Programa de Manutenção Produtiva</p>
+      </div>
+    </div>
+    <div class="topbar-user">
+      <span id="user-email" class="user-email"></span>
+      <button id="btn-logout" class="btn btn-ghost">Sair</button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section class="card" id="painel-salvos">
+      <div class="card-head">
+        <h2>Cálculos salvos</h2>
+        <span class="card-eyebrow">00</span>
+      </div>
+      <div id="lista-salvos" class="lista-salvos">
+        <p class="lista-vazia">Carregando…</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Dados da aplicação</h2>
+        <span class="card-eyebrow">01</span>
+      </div>
+      <div class="field-grid field-grid-3">
+        <label class="field">
+          <span>Cliente</span>
+          <input type="text" id="in-cliente" placeholder="Ex: Usimeca">
+        </label>
+        <label class="field">
+          <span>Descrição da aplicação</span>
+          <input type="text" id="in-aplicacao" placeholder="Ex: Fixação do parafuso 3/16 da botoeira">
+        </label>
+        <label class="field">
+          <span>Produção anual (peças/ano)</span>
+          <input type="number" id="in-producao" min="0" step="1" value="1518">
+        </label>
+      </div>
+    </section>
+
+    <section class="compare">
+
+      <div class="compare-col" data-scenario="atual">
+        <div class="card-head">
+          <h2>Processo atual</h2>
+          <span class="card-eyebrow">02</span>
+        </div>
+        <div class="field-grid">
+          <label class="field">
+            <span>Insumo consumível (adesivo, tinta, graxa...)</span>
+            <input type="text" class="in-insumo-nome" placeholder="Ex: nenhum">
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Custo da embalagem (R$)</span>
+              <input type="number" class="in-embalagem-custo" min="0" step="0.01" value="0">
+            </label>
+            <label class="field">
+              <span>Quantidade na embalagem</span>
+              <input type="number" class="in-embalagem-qtd" min="0" step="0.01" value="0">
+            </label>
+          </div>
+          <label class="field">
+            <span>Quantidade usada por peça</span>
+            <input type="number" class="in-uso-peca" min="0" step="0.0001" value="0">
+          </label>
+          <label class="field">
+            <span>Desperdício deste insumo (%)</span>
+            <input type="number" class="in-desperdicio" min="0" max="100" step="0.1" value="0">
+          </label>
+          <label class="field">
+            <span>Componente fixo (parafuso, porca...)</span>
+            <input type="text" class="in-componente-nome" placeholder="Ex: Porca Parlock">
+          </label>
+          <label class="field">
+            <span>Custo por componente (R$)</span>
+            <input type="number" class="in-componente-custo" min="0" step="0.01" value="0.55">
+          </label>
+          <label class="field">
+            <span>Mão de obra anual (R$)</span>
+            <input type="number" class="in-mao-obra" min="0" step="0.01" value="0">
+          </label>
+          <label class="field">
+            <span>Custo anual de falhas / scrap (R$)</span>
+            <input type="number" class="in-qualidade" min="0" step="0.01" value="0">
+          </label>
+          <label class="field">
+            <span>Investimento em equipamento (R$)</span>
+            <input type="number" class="in-equipamento" min="0" step="0.01" value="0">
+          </label>
+        </div>
+      </div>
+
+      <div class="compare-col" data-scenario="proposta">
+        <div class="card-head">
+          <h2>Processo proposto</h2>
+          <span class="card-eyebrow">03</span>
+        </div>
+        <div class="field-grid">
+          <label class="field">
+            <span>Insumo consumível (adesivo, tinta, graxa...)</span>
+            <input type="text" class="in-insumo-nome" placeholder="Ex: Loctite 243">
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Custo da embalagem (R$)</span>
+              <input type="number" class="in-embalagem-custo" min="0" step="0.01" value="0">
+            </label>
+            <label class="field">
+              <span>Quantidade na embalagem</span>
+              <input type="number" class="in-embalagem-qtd" min="0" step="0.01" value="0">
+            </label>
+          </div>
+          <label class="field">
+            <span>Quantidade usada por peça</span>
+            <input type="number" class="in-uso-peca" min="0" step="0.0001" value="0">
+          </label>
+          <label class="field">
+            <span>Desperdício deste insumo (%)</span>
+            <input type="number" class="in-desperdicio" min="0" max="100" step="0.1" value="5">
+          </label>
+          <label class="field">
+            <span>Componente fixo (parafuso, porca...)</span>
+            <input type="text" class="in-componente-nome" placeholder="Ex: Porca comum">
+          </label>
+          <label class="field">
+            <span>Custo por componente (R$)</span>
+            <input type="number" class="in-componente-custo" min="0" step="0.01" value="0.15">
+          </label>
+          <label class="field">
+            <span>Mão de obra anual (R$)</span>
+            <input type="number" class="in-mao-obra" min="0" step="0.01" value="0">
+          </label>
+          <label class="field">
+            <span>Custo anual de falhas / scrap (R$)</span>
+            <input type="number" class="in-qualidade" min="0" step="0.01" value="0">
+          </label>
+          <label class="field">
+            <span>Investimento em equipamento (R$)</span>
+            <input type="number" class="in-equipamento" min="0" step="0.01" value="422">
+          </label>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="card">
+      <button class="adv-toggle" id="btn-adv">Configurações avançadas</button>
+      <div class="field-grid field-grid-3 adv-panel hidden" id="adv-panel">
+        <label class="field">
+          <span>Horizonte de análise (anos)</span>
+          <input type="number" id="in-anos" min="1" max="15" step="1" value="5">
+        </label>
+        <label class="field">
+          <span>Taxa de desconto anual · VPL (%)</span>
+          <input type="number" id="in-taxa" min="0" max="100" step="0.1" value="10">
+        </label>
+        <label class="field">
+          <span>Reajuste anual de mão de obra (%)</span>
+          <input type="number" id="in-reajuste" min="0" max="100" step="0.1" value="0">
+        </label>
+      </div>
+    </section>
+
+    <div class="calc-row">
+      <button id="btn-calc" class="btn btn-primary btn-lg">Calcular economia</button>
+    </div>
+
+    <section id="resultado" class="resultado hidden">
+
+      <div class="stamp-wrap">
+        <div class="stamp">
+          <span class="stamp-label">Economia anual estimada</span>
+          <span class="stamp-value" id="out-economia">R$ 0</span>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-label">Payback</span>
+          <span class="stat-value" id="out-payback">–</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">TIR</span>
+          <span class="stat-value" id="out-tir">–</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">VPL</span>
+          <span class="stat-value" id="out-vpl">–</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Comparativo de custo anual</h2>
+          <span class="card-eyebrow">04</span>
+        </div>
+        <table class="tbl" id="tbl-comparativo">
+          <thead>
+            <tr><th>Categoria</th><th>Atual</th><th>Proposto</th><th>Diferença</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Fluxo de caixa acumulado</h2>
+          <span class="card-eyebrow">05</span>
+        </div>
+        <div id="chart" class="chart"></div>
+      </div>
+
+      <div class="calc-row">
+        <button id="btn-salvar" class="btn btn-primary">Salvar cálculo</button>
+        <button id="btn-print" class="btn btn-ghost">Imprimir / exportar PDF</button>
+      </div>
+      <p id="salvar-status" class="salvar-status hidden"></p>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">Fixara Representações · Programa de Manutenção Produtiva</footer>
+
+</div>
+
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

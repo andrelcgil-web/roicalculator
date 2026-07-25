@@ -1,0 +1,9 @@
+{
+  "name": "pmp-calculadora-fixara",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Calculadora de retorno do PMP - Fixara Representações",
+  "dependencies": {
+    "@netlify/blobs": "^10.7.10"
+  }
+}
