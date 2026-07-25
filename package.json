@@ -5,5 +5,8 @@
   "description": "Calculadora de retorno do PMP - Fixara Representações",
   "dependencies": {
     "@netlify/blobs": "^10.7.10"
+  },
+  "overrides": {
+    "@netlify/otel": "6.0.4"
   }
 }
